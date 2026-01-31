@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetroSlots NZ - Social Casino Games Platform</title>
+    <meta name="description" content="MetroSlots NZ - New Zealand's premier social casino games platform. Entertainment for everyone, gambling for no one. 18+ only. No real money gambling.">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="sitemap.xml">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #151520;
+            --bg-card: rgba(25, 25, 35, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8c8;
+            --accent-red: #e63946;
+            --accent-blue: #457b9d;
+            --accent-green: #06d6a0;
+            --accent-yellow: #ffd60a;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        body.modal-open {
+            overflow: hidden;
+        }
+        
+        body.menu-open {
+            overflow: hidden;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 2px solid var(--accent-yellow);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h2 {
+            color: var(--accent-yellow);
+            font-size: 1.8rem;
+            margin: 0;
+        }
+        
+        .modal-header .modal-icon {
+            font-size: 2rem;
+        }
+        
+        .modal-body {
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-body p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .modal-body a {
+            color: var(--accent-yellow);
+            text-decoration: underline;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .modal-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .modal-btn-accept {
+            background: var(--accent-yellow);
+            color: #000;
+        }
+        
+        .modal-btn-accept:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 214, 10, 0.4);
+        }
+        
+        .modal-btn-decline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-primary);
+        }
+        
+        .modal-btn-decline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .age-icon {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #e63946;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e63946;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+        
+        .age-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #e63946;
+            transform: rotate(45deg);
+        }
+        
+        .age-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #e63946;
+            transform: rotate(-45deg);
+        }
+        
+        .age-icon span {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 5px;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-yellow);
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 214, 10, 0.5));
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            position: relative;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-yellow);
+            transition: width 0.3s;
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg-secondary);
+            min-width: 180px;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        
+        .dropdown:hover .dropdown-content,
+        .dropdown.active .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        .dropdown.active .nav-item {
+            color: var(--accent-yellow);
+        }
+        
+        /* Burger Menu */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+            padding: 8px;
+        }
+        
+        .burger-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-yellow);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .burger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .burger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        .dropdown-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-left-color: var(--accent-blue);
+        }
+        
+        .dropdown-item.red:hover {
+            border-left-color: var(--accent-red);
+        }
+        
+        .ticker {
+            position: fixed;
+            top: 70px;
+            width: 100%;
+            background: #000;
+            padding: 8px 0;
+            overflow: hidden;
+            z-index: 999;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scroll 30s linear infinite;
+            color: var(--accent-green);
+            font-size: 0.9rem;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .hero {
+            margin-top: 120px;
+            padding: 6rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(69, 123, 157, 0.1), rgba(230, 57, 70, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 98px,
+                rgba(255, 255, 255, 0.03) 100px
+            );
+            animation: moveLines 20s linear infinite;
+        }
+        
+        @keyframes moveLines {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100px); }
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-blue));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.5);
+        }
+        
+        .map-preview {
+            padding: 4rem 5%;
+            background: var(--bg-secondary);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--accent-yellow);
+        }
+        
+        .metro-map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        
+        .metro-line {
+            position: relative;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+        
+        .metro-line.red {
+            background: linear-gradient(90deg, var(--accent-red), #c1121f);
+        }
+        
+        .metro-line.blue {
+            background: linear-gradient(90deg, var(--accent-blue), #1d3557);
+        }
+        
+        .train-indicator {
+            position: absolute;
+            width: 60px;
+            height: 100%;
+            background: var(--accent-yellow);
+            border-radius: 4px;
+            animation: moveTrain 4s ease-in-out infinite;
+            box-shadow: 0 0 20px var(--accent-yellow);
+        }
+        
+        @keyframes moveTrain {
+            0%, 100% { left: 0; }
+            50% { left: calc(100% - 60px); }
+        }
+        
+        .stations {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .station {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .station:hover {
+            transform: scale(1.1);
+        }
+        
+        .station-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--accent-yellow);
+            border: 4px solid var(--bg-card);
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            box-shadow: 0 0 10px var(--accent-yellow);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+        
+        .games-section {
+            padding: 4rem 5%;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-color: var(--accent-yellow);
+        }
+        
+        .game-thumb {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-thumb::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255, 255, 255, 0.1) 20px,
+                rgba(255, 255, 255, 0.1) 40px
+            );
+            animation: slide 3s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .game-info {
+            padding: 1.5rem;
+        }
+        
+        .game-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .game-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .info-section {
+            padding: 4rem 5%;
+            background: var(--bg-secondary);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .info-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .info-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .svg-icon {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+        
+        .responsible-banner {
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.2), rgba(6, 214, 160, 0.2));
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 3px solid var(--accent-green);
+            border-bottom: 3px solid var(--accent-green);
+        }
+        
+        .age-badge {
+            display: inline-block;
+            background: var(--accent-red);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background: #000;
+            padding: 3rem 5%;
+            color: var(--text-secondary);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-col h4 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+    }
+
+            .burger-menu {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 0;
+                transition: left 0.3s ease;
+                z-index: 999;
+                overflow-y: auto;
+                border-top: 1px solid var(--border-color);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+            
+            .nav-item {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                font-size: 1.1rem;
+            }
+            
+            .dropdown-content {
+                position: static;
+                display: none;
+                width: 100%;
+                margin-top: 0;
+                border-radius: 0;
+                border: none;
+                border-top: 1px solid var(--border-color);
+                background: rgba(25, 25, 35, 0.8);
+            }
+            
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+            
+            .dropdown-item {
+                display: block;
+                padding: 0.8rem 1rem 0.8rem 2rem;
+                width: 100%;
+            }
+            
+            body {
+                padding-top: 80px;
+            }
+
+            .burger-menu {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 0;
+                transition: left 0.3s ease;
+                z-index: 999;
+                overflow-y: auto;
+                border-top: 1px solid var(--border-color);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+            
+            .nav-item {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                font-size: 1.1rem;
+            }
+            
+            .dropdown-content {
+                position: static;
+                display: none;
+                width: 100%;
+                margin-top: 0;
+                border-radius: 0;
+                border: none;
+                border-top: 1px solid var(--border-color);
+                background: rgba(25, 25, 35, 0.8);
+            }
+            
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+            
+            .dropdown-item {
+                display: block;
+                padding: 0.8rem 1rem 0.8rem 2rem;
+                width: 100%;
+            }
+            
+            .hero {
+                padding: 4rem 5%;
+            }
+            
+            .metro-map-container {
+                padding: 1.5rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">
+                <img src="images/logo.png" alt="MetroSlots Logo">
+            </div>
+            <span>MetroSlots</span>
+        </a>
+        <div class="burger-menu" id="burgerMenu" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="games.html" class="nav-item">Games</a></li>
+            <li class="dropdown" id="mapDropdown">
+                <a href="map.html" class="nav-item" onclick="event.preventDefault(); toggleDropdown('mapDropdown');">Map ▼</a>
+                <div class="dropdown-content">
+                    <a href="red-line.html" class="dropdown-item red">Red Line</a>
+                    <a href="blue-line.html" class="dropdown-item">Blue Line</a>
+                </div>
+            </li>
+            <li><a href="rewards.html" class="nav-item">Rewards</a></li>
+            <li><a href="leaderboard.html" class="nav-item">Leaderboard</a></li>
+            <li><a href="profile.html" class="nav-item">Profile</a></li>
+            <li><a href="support.html" class="nav-item">Support</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Age Verification Modal -->
+    <div class="modal-overlay" id="ageModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="age-icon">
+                    <span>18+</span>
+                </div>
+                <h2>Age Verification</h2>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; margin-bottom: 1rem;">
+                    You must be 18 years or older to access this Social Casino Games platform. This platform is for entertainment purposes only. Virtual coins only.
+                </p>
+                <p style="text-align: center; font-size: 1.1rem; font-weight: bold; margin-bottom: 1.5rem;">
+                    Are you 18 years or older?
+                </p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-accept" onclick="acceptAge()">Yes, I am 18+</button>
+                <button class="modal-btn modal-btn-decline" onclick="declineAge()">No, I am under 18</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cookie Policy Modal -->
+    <div class="modal-overlay" id="cookieModal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-icon">🍪</span>
+                <h2><span style="color: var(--accent-yellow);">Cookie</span> Policy</h2>
+            </div>
+            <div class="modal-body">
+                <p>We use cookies to enhance your experience, analyze site usage, and assist in our marketing efforts. By clicking 'Accept', you consent to our use of cookies.</p>
+                <p>You can learn more about our cookie policy in our <a href="privacy.html">Privacy Policy</a>.</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-accept" onclick="acceptCookies()">Accept</button>
+                <button class="modal-btn modal-btn-decline" onclick="declineCookies()">Decline</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="ticker">
+        <div class="ticker-content">
+            🎮 Welcome to MetroSlots NZ - Your Social Casino Games Destination | 🎯 Play for Fun, Earn XP, No Real Money | 🚆 New Stations Opening Weekly | ⚠️ 18+ Only - Play Responsibly
+        </div>
+    </div>
+    
+    <section class="hero">
+        <h1>Next Stop: Social Fun</h1>
+        <p>Experience New Zealand's premier social casino games platform. Explore metro-inspired games, earn rewards, and enjoy entertainment without any real money gambling.</p>
+        <a href="games.html" class="cta-button">Start Your Journey</a>
+    </section>
+    
+    <section class="map-preview">
+        <h2 class="section-title">Navigate the Network</h2>
+        <div class="metro-map-container">
+            <div class="metro-line red">
+                <div class="train-indicator"></div>
+            </div>
+            <div class="stations">
+                <div class="station">
+                    <div class="station-dot"></div>
+                    <div>Retro Station</div>
+                </div>
+                <div class="station">
+                    <div class="station-dot"></div>
+                    <div>Classic Hub</div>
+                </div>
+                <div class="station">
+                    <div class="station-dot"></div>
+                    <div>Vintage Terminal</div>
+                </div>
+                <div class="station">
+                    <div class="station-dot"></div>
+                    <div>Nostalgia Point</div>
+                </div>
+            </div>
+            <div class="metro-line blue" style="margin-top: 3rem;">
+                <div class="train-indicator"></div>
+            </div>
+            <div class="stations">
+                <div class="station">
+                    <div class="station-dot" style="background: var(--accent-blue);"></div>
+                    <div>Neon Plaza</div>
+                </div>
+                <div class="station">
+                    <div class="station-dot" style="background: var(--accent-blue);"></div>
+                    <div>Cyber Central</div>
+                </div>
+                <div class="station">
+                    <div class="station-dot" style="background: var(--accent-blue);"></div>
+                    <div>Future Station</div>
+                </div>
+                <div class="station">
+                    <div class="station-dot" style="background: var(--accent-blue);"></div>
+                    <div>Digital Depot</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="games-section">
+        <h2 class="section-title">Popular Stations</h2>
+        <div class="games-grid">
+            <a href="station-detail.html" class="game-card">
+                <div class="game-thumb">🎰</div>
+                <div class="game-info">
+                    <h3 class="game-title">Retro Rails</h3>
+                    <p class="game-meta">Red Line • Classic Slots</p>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card">
+                <div class="game-thumb">🌃</div>
+                <div class="game-info">
+                    <h3 class="game-title">Neon Nights</h3>
+                    <p class="game-meta">Blue Line • Modern Theme</p>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card">
+                <div class="game-thumb">🎲</div>
+                <div class="game-info">
+                    <h3 class="game-title">Golden Express</h3>
+                    <p class="game-meta">Red Line • Jackpot Style</p>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card">
+                <div class="game-thumb">⚡</div>
+                <div class="game-info">
+                    <h3 class="game-title">Cyber City</h3>
+                    <p class="game-meta">Blue Line • Futuristic</p>
+                </div>
+            </a>
+        </div>
+    </section>
+    
+    <section class="info-section">
+        <h2 class="section-title">How Social Casino Games Work</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon" style="color: var(--accent-red);">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l8 4v7.64l-8 4-8-4V8.18l8-4z"/>
+                    </svg>
+                </div>
+                <h3>Choose Your Line</h3>
+                <p>Select from Red Line (classic games) or Blue Line (modern themes) based on your preference. Each line offers unique gaming experiences tailored to different play styles.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="color: var(--accent-blue);">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                        <path d="M4 3h16c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2zm0 2v14h16V5H4z"/>
+                    </svg>
+                </div>
+                <h3>Play Instantly</h3>
+                <p>Click any station to start playing immediately. No downloads, no registration required for demo mode. All games load instantly in your browser for seamless entertainment.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="color: var(--accent-yellow);">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <h3>Earn Rewards</h3>
+                <p>Collect XP points with every game session, unlock achievements, climb leaderboards, and progress through loyalty tiers. All rewards are virtual - no real money involved.</p>
+            </div>
+        </div>
+    </section>
+    
+    <div class="responsible-banner">
+        <span class="age-badge">18+ Only</span>
+        <h3>Play Responsibly</h3>
+        <p>MetroSlots is a social casino games platform for entertainment purposes only. There is no real money gambling, cash payouts, or betting mechanics. All games are free to play and designed for fun.</p>
+        <a href="responsible-play.html" style="color: var(--accent-yellow); text-decoration: underline; margin-top: 1rem; display: inline-block;">Learn More About Responsible Gaming</a>
+    </div>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>MetroSlots</h4>
+                <p>New Zealand's premier social casino games network. Entertainment for everyone, gambling for no one.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Network</h4>
+                <ul class="footer-links">
+                    <li><a href="games.html">All Games</a></li>
+                    <li><a href="map.html">System Map</a></li>
+                    <li><a href="rewards.html">Rewards Program</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="support.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="help-center.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="responsible-play.html">Responsible Play</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="helpline-links" style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                <a href="https://www.health.govt.nz/regulation-legislation/mental-health-and-addiction/gambling-act" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--accent-yellow); border-radius: 20px; transition: all 0.3s;">NZ Ministry of Health - Gambling Act</a>
+                <a href="https://responsiblegambling.org/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--accent-yellow); border-radius: 20px; transition: all 0.3s;">Responsible Gambling</a>
+                <a href="https://gamblinghelpline.co.nz/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--accent-yellow); border-radius: 20px; transition: all 0.3s;">Gambling Helpline NZ</a>
+            </div>
+            <p>&copy; 2026 MetroSlots NZ. All rights reserved. This is a social casino games platform for entertainment purposes only. No real money gambling. 18+ only.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Modal Functions
+        function showAgeModal() {
+            const ageAccepted = localStorage.getItem('ageVerified');
+            if (!ageAccepted) {
+                document.getElementById('ageModal').classList.add('active');
+                document.body.classList.add('modal-open');
+            }
+        }
+        
+        function acceptAge() {
+            localStorage.setItem('ageVerified', 'true');
+            document.getElementById('ageModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
+            // Show cookie modal after age verification
+            setTimeout(showCookieModal, 500);
+        }
+        
+        function declineAge() {
+            alert('You must be 18 years or older to access this site.');
+            window.location.href = 'https://www.google.com';
+        }
+        
+        function showCookieModal() {
+            const cookiesAccepted = localStorage.getItem('cookiesAccepted');
+            if (!cookiesAccepted) {
+                document.getElementById('cookieModal').classList.add('active');
+                document.body.classList.add('modal-open');
+            }
+        }
+        
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            document.getElementById('cookieModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+        
+        function declineCookies() {
+            localStorage.setItem('cookiesAccepted', 'declined');
+            document.getElementById('cookieModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+        
+        function toggleDropdown(dropdownId) {
+            const dropdown = document.getElementById(dropdownId);
+            const isActive = dropdown.classList.contains('active');
+            
+            // Close all dropdowns
+            document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+            
+            // Toggle current dropdown
+            if (!isActive) {
+                dropdown.classList.add('active');
+            }
+        }
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            
+            navLinks.classList.toggle('active');
+            burgerMenu.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            const navbar = document.querySelector('.navbar');
+            
+            if (navLinks && burgerMenu && navbar) {
+                if (!navbar.contains(event.target) && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    burgerMenu.classList.remove('active');
+                    document.body.classList.remove('menu-open');
+                }
+            }
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    const navLinks = document.getElementById('navLinks');
+                    const burgerMenu = document.getElementById('burgerMenu');
+                    if (navLinks && burgerMenu) {
+                        navLinks.classList.remove('active');
+                        burgerMenu.classList.remove('active');
+                        document.body.classList.remove('menu-open');
+                    }
+                }
+            });
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show age verification modal on page load
+            showAgeModal();
+            
+            // Add smooth scroll behavior
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

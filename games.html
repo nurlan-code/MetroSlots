@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Games - MetroSlots NZ</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #151520;
+            --bg-card: rgba(25, 25, 35, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8c8;
+            --accent-red: #e63946;
+            --accent-blue: #457b9d;
+            --accent-green: #06d6a0;
+            --accent-yellow: #ffd60a;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-top: 120px;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-yellow);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 214, 10, 0.5));
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            position: relative;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .nav-item.active {
+            color: var(--accent-yellow);
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-yellow);
+            transition: width 0.3s;
+        }
+        
+        .nav-item:hover::after,
+        .nav-item.active::after {
+            width: 100%;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg-secondary);
+            min-width: 180px;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        
+        .dropdown:hover .dropdown-content,
+        .dropdown.active .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        .dropdown.active .nav-item {
+            color: var(--accent-yellow);
+        }
+        
+        /* Burger Menu */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+            padding: 8px;
+        }
+        
+        .burger-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-yellow);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .burger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .burger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        body.menu-open {
+            overflow: hidden;
+        }
+        
+        .dropdown-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-left-color: var(--accent-blue);
+        }
+        
+        .dropdown-item.red:hover {
+            border-left-color: var(--accent-red);
+        }
+        
+        .ticker {
+            position: fixed;
+            top: 70px;
+            width: 100%;
+            background: #000;
+            padding: 8px 0;
+            overflow: hidden;
+            z-index: 999;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scroll 30s linear infinite;
+            color: var(--accent-green);
+            font-size: 0.9rem;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .page-header {
+            padding: 3rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(69, 123, 157, 0.1), rgba(230, 57, 70, 0.1));
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .filters {
+            padding: 2rem 5%;
+            background: var(--bg-secondary);
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+        
+        .filter-btn.active {
+            background: var(--accent-yellow);
+            color: #000;
+            border-color: var(--accent-yellow);
+        }
+        
+        .filter-btn.red.active {
+            background: var(--accent-red);
+            color: white;
+            border-color: var(--accent-red);
+        }
+        
+        .filter-btn.blue.active {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+        
+        .games-section {
+            padding: 3rem 5%;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-color: var(--accent-yellow);
+        }
+        
+        .game-card[data-line="red"]:hover {
+            border-color: var(--accent-red);
+        }
+        
+        .game-card[data-line="blue"]:hover {
+            border-color: var(--accent-blue);
+        }
+        
+        .game-thumb {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-card[data-line="red"] .game-thumb {
+            background: linear-gradient(135deg, var(--accent-red), #c1121f);
+        }
+        
+        .game-card[data-line="blue"] .game-thumb {
+            background: linear-gradient(135deg, var(--accent-blue), #1d3557);
+        }
+        
+        .game-thumb::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255, 255, 255, 0.1) 20px,
+                rgba(255, 255, 255, 0.1) 40px
+            );
+            animation: slide 3s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .game-info {
+            padding: 1.5rem;
+        }
+        
+        .game-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .game-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .play-btn {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .game-card:hover .play-btn {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #000;
+        }
+        
+        footer {
+            background: #000;
+            padding: 3rem 5%;
+            color: var(--text-secondary);
+            margin-top: 4rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-col h4 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Game Iframe Styles */
+        .game-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 2rem 5%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid #ffd700;
+        }
+
+        .game-wrapper {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .game-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            border-radius: 15px;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 215, 0, 0.3);
+            border-top: 5px solid #ffd700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #ffd700;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .control-button {
+            background: linear-gradient(145deg, #34495e, #2c3e50);
+            color: white;
+            border: 2px solid #ffd700;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .control-button:hover {
+            background: linear-gradient(145deg, #ffd700, #f39c12);
+            color: #000;
+            transform: translateY(-2px);
+        }
+        
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 10000;
+            display: none;
+        }
+        
+        .fullscreen-overlay.active {
+            display: block;
+        }
+        
+        .fullscreen-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .fullscreen-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 10001;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+    }
+
+            .burger-menu {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 0;
+                transition: left 0.3s ease;
+                z-index: 999;
+                overflow-y: auto;
+                border-top: 1px solid var(--border-color);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+            
+            .nav-item {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                font-size: 1.1rem;
+            }
+            
+            .dropdown-content {
+                position: static;
+                display: none;
+                width: 100%;
+                margin-top: 0;
+                border-radius: 0;
+                border: none;
+                border-top: 1px solid var(--border-color);
+                background: rgba(25, 25, 35, 0.8);
+            }
+            
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+            
+            .dropdown-item {
+                display: block;
+                padding: 0.8rem 1rem 0.8rem 2rem;
+                width: 100%;
+            }
+            
+            body {
+                padding-top: 80px;
+            }
+
+            .burger-menu {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 0;
+                transition: left 0.3s ease;
+                z-index: 999;
+                overflow-y: auto;
+                border-top: 1px solid var(--border-color);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+            
+            .nav-item {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                font-size: 1.1rem;
+            }
+            
+            .dropdown-content {
+                position: static;
+                display: none;
+                width: 100%;
+                margin-top: 0;
+                border-radius: 0;
+                border: none;
+                border-top: 1px solid var(--border-color);
+                background: rgba(25, 25, 35, 0.8);
+            }
+            
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+            
+            .dropdown-item {
+                display: block;
+                padding: 0.8rem 1rem 0.8rem 2rem;
+                width: 100%;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                padding: 1.5rem 5%;
+            }
+            
+            .game-container {
+                margin: 2rem 2%;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">
+                <img src="images/logo.png" alt="MetroSlots Logo">
+            </div>
+            <span>MetroSlots</span>
+        </a>
+        <div class="burger-menu" id="burgerMenu" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="games.html" class="nav-item active">Games</a></li>
+            <li class="dropdown" id="mapDropdown">
+                <a href="map.html" class="nav-item" onclick="event.preventDefault(); toggleDropdown('mapDropdown');">Map ▼</a>
+                <div class="dropdown-content">
+                    <a href="red-line.html" class="dropdown-item red">Red Line</a>
+                    <a href="blue-line.html" class="dropdown-item">Blue Line</a>
+                </div>
+            </li>
+            <li><a href="rewards.html" class="nav-item">Rewards</a></li>
+            <li><a href="leaderboard.html" class="nav-item">Leaderboard</a></li>
+            <li><a href="profile.html" class="nav-item">Profile</a></li>
+            <li><a href="support.html" class="nav-item">Support</a></li>
+        </ul>
+    </nav>
+    
+    <div class="ticker">
+        <div class="ticker-content">
+            🎮 Browse All Games | 🎯 Filter by Line | 🚆 New Stations Added Weekly | ⚠️ 18+ Only - Play Responsibly
+        </div>
+    </div>
+    
+    <div class="page-header">
+        <h1>All Games</h1>
+        <p>Discover your next favorite station on the MetroSlots network</p>
+    </div>
+    
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterGames('all')">All Games</button>
+        <button class="filter-btn red" onclick="filterGames('red')">Red Line</button>
+        <button class="filter-btn blue" onclick="filterGames('blue')">Blue Line</button>
+        <button class="filter-btn" onclick="filterGames('new')">New Arrivals</button>
+        <button class="filter-btn" onclick="filterGames('popular')">Popular</button>
+    </div>
+    
+    <!-- Game Container -->
+    <div class="game-container">
+        <div class="game-wrapper">
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">Loading Olympus Wins...</div>
+            </div>
+            <iframe 
+                id="gameFrame"
+                class="game-iframe"
+                src="https://asccw.playngonetwork.com/casino/ContainerLauncher?pid=2&gid=tomeofinsanity&lang=en_GB&practice=1&channel=desktop&demo=2"
+                allow="fullscreen"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+    
+    <div class="game-controls">
+        <button class="control-button" onclick="refreshGame()">🔄 Refresh Game</button>
+        <button class="control-button" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+        <button class="control-button" onclick="toggleSound()">🔊 Sound</button>
+    </div>
+    
+    <section class="games-section">
+        <div class="games-grid" id="gamesGrid">
+            <a href="station-detail.html" class="game-card" data-line="red" data-category="classic">
+                <div class="game-thumb">🎰</div>
+                <div class="game-info">
+                    <h3 class="game-title">Retro Rails</h3>
+                    <span class="game-meta">Red Line • Classic Slots</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="blue" data-category="modern">
+                <div class="game-thumb">🌃</div>
+                <div class="game-info">
+                    <h3 class="game-title">Neon Nights</h3>
+                    <span class="game-meta">Blue Line • Modern Theme</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="red" data-category="classic">
+                <div class="game-thumb">🎲</div>
+                <div class="game-info">
+                    <h3 class="game-title">Golden Express</h3>
+                    <span class="game-meta">Red Line • Jackpot Style</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="blue" data-category="modern">
+                <div class="game-thumb">⚡</div>
+                <div class="game-info">
+                    <h3 class="game-title">Cyber City</h3>
+                    <span class="game-meta">Blue Line • Futuristic</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="red" data-category="classic">
+                <div class="game-thumb">🍒</div>
+                <div class="game-info">
+                    <h3 class="game-title">Fruit Station</h3>
+                    <span class="game-meta">Red Line • Classic</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="blue" data-category="modern">
+                <div class="game-thumb">🌟</div>
+                <div class="game-info">
+                    <h3 class="game-title">Stellar Spin</h3>
+                    <span class="game-meta">Blue Line • Space Theme</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="red" data-category="classic">
+                <div class="game-thumb">🎯</div>
+                <div class="game-info">
+                    <h3 class="game-title">Lucky Sevens</h3>
+                    <span class="game-meta">Red Line • Traditional</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="blue" data-category="modern">
+                <div class="game-thumb">🎪</div>
+                <div class="game-info">
+                    <h3 class="game-title">Carnival Central</h3>
+                    <span class="game-meta">Blue Line • Festive</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="red" data-category="classic">
+                <div class="game-thumb">💰</div>
+                <div class="game-info">
+                    <h3 class="game-title">Treasure Terminal</h3>
+                    <span class="game-meta">Red Line • Adventure</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="blue" data-category="modern">
+                <div class="game-thumb">🎨</div>
+                <div class="game-info">
+                    <h3 class="game-title">Artistic Avenue</h3>
+                    <span class="game-meta">Blue Line • Creative</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="red" data-category="classic">
+                <div class="game-thumb">🎴</div>
+                <div class="game-info">
+                    <h3 class="game-title">Vintage Vault</h3>
+                    <span class="game-meta">Red Line • Retro</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+            <a href="station-detail.html" class="game-card" data-line="blue" data-category="modern">
+                <div class="game-thumb">🔮</div>
+                <div class="game-info">
+                    <h3 class="game-title">Mystic Metro</h3>
+                    <span class="game-meta">Blue Line • Mystical</span>
+                    <span class="play-btn">Play Now</span>
+                </div>
+            </a>
+        </div>
+    </section>
+    
+    <!-- Fullscreen Overlay -->
+    <div class="fullscreen-overlay" id="fullscreenOverlay">
+        <button class="fullscreen-close" onclick="exitFullscreen()">✕ Close</button>
+        <iframe 
+            id="fullscreenFrame"
+            class="fullscreen-iframe"
+            allow="fullscreen"
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>MetroSlots</h4>
+                <p>New Zealand's premier social casino games network. Entertainment for everyone, gambling for no one.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Network</h4>
+                <ul class="footer-links">
+                    <li><a href="games.html">All Games</a></li>
+                    <li><a href="map.html">System Map</a></li>
+                    <li><a href="rewards.html">Rewards Program</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="support.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="help-center.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="responsible-play.html">Responsible Play</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="helpline-links" style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                <a href="https://www.health.govt.nz/regulation-legislation/mental-health-and-addiction/gambling-act" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--accent-yellow); border-radius: 20px; transition: all 0.3s;">NZ Ministry of Health - Gambling Act</a>
+                <a href="https://responsiblegambling.org/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--accent-yellow); border-radius: 20px; transition: all 0.3s;">Responsible Gambling</a>
+                <a href="https://gamblinghelpline.co.nz/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--accent-yellow); border-radius: 20px; transition: all 0.3s;">Gambling Helpline NZ</a>
+            </div>
+            <p>&copy; 2026 MetroSlots NZ. All rights reserved. This is a social casino games platform for entertainment purposes only. No real money gambling. 18+ only.</p>
+        </div>
+    </footer>
+    
+    <script>
+        function toggleDropdown(dropdownId) {
+            const dropdown = document.getElementById(dropdownId);
+            const isActive = dropdown.classList.contains('active');
+            
+            // Close all dropdowns
+            document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+            
+            // Toggle current dropdown
+            if (!isActive) {
+                dropdown.classList.add('active');
+            }
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+            }
+        });
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            
+            navLinks.classList.toggle('active');
+            burgerMenu.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            const navbar = document.querySelector('.navbar');
+            
+            if (navLinks && burgerMenu && navbar) {
+                if (!navbar.contains(event.target) && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    burgerMenu.classList.remove('active');
+                    document.body.classList.remove('menu-open');
+                }
+            }
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    const navLinks = document.getElementById('navLinks');
+                    const burgerMenu = document.getElementById('burgerMenu');
+                    if (navLinks && burgerMenu) {
+                        navLinks.classList.remove('active');
+                        burgerMenu.classList.remove('active');
+                        document.body.classList.remove('menu-open');
+                    }
+                }
+            });
+        });
+        
+        function filterGames(filter) {
+            const cards = document.querySelectorAll('.game-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else if (filter === 'red') {
+                    card.style.display = card.dataset.line === 'red' ? 'block' : 'none';
+                } else if (filter === 'blue') {
+                    card.style.display = card.dataset.line === 'blue' ? 'block' : 'none';
+                } else if (filter === 'new') {
+                    const isNew = Math.random() > 0.5;
+                    card.style.display = isNew ? 'block' : 'none';
+                } else if (filter === 'popular') {
+                    const isPopular = Math.random() > 0.4;
+                    card.style.display = isPopular ? 'block' : 'none';
+                }
+            });
+        }
+        
+        // Game iframe functions
+        let gameLoaded = false;
+        let soundEnabled = true;
+        
+        // Handle iframe loading
+        document.addEventListener('DOMContentLoaded', function() {
+            const gameFrame = document.getElementById('gameFrame');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            if (gameFrame && loadingOverlay) {
+                gameFrame.addEventListener('load', function() {
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                        gameLoaded = true;
+                    }, 2000); // Show loading for 2 seconds minimum
+                });
+            }
+            
+            // Add floating particles effect
+            createParticles();
+            setInterval(createParticles, 3000);
+        });
+        
+        // Refresh game function
+        function refreshGame() {
+            const gameFrame = document.getElementById('gameFrame');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            if (gameFrame && loadingOverlay) {
+                loadingOverlay.style.display = 'flex';
+                gameLoaded = false;
+                
+                // Reload iframe
+                gameFrame.src = gameFrame.src;
+            }
+        }
+        
+        // Fullscreen functionality
+        function toggleFullscreen() {
+            const overlay = document.getElementById('fullscreenOverlay');
+            const fullscreenFrame = document.getElementById('fullscreenFrame');
+            const originalFrame = document.getElementById('gameFrame');
+            
+            if (overlay && fullscreenFrame && originalFrame) {
+                overlay.classList.add('active');
+                fullscreenFrame.src = originalFrame.src;
+                
+                // Try to enter browser fullscreen
+                if (overlay.requestFullscreen) {
+                    overlay.requestFullscreen();
+                } else if (overlay.webkitRequestFullscreen) {
+                    overlay.webkitRequestFullscreen();
+                } else if (overlay.msRequestFullscreen) {
+                    overlay.msRequestFullscreen();
+                }
+            }
+        }
+        
+        function exitFullscreen() {
+            const overlay = document.getElementById('fullscreenOverlay');
+            if (overlay) {
+                overlay.classList.remove('active');
+                
+                // Exit browser fullscreen
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+        
+        // Handle ESC key to exit fullscreen
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                exitFullscreen();
+            }
+        });
+        
+        // Handle fullscreen change events
+        document.addEventListener('fullscreenchange', function() {
+            if (!document.fullscreenElement) {
+                exitFullscreen();
+            }
+        });
+        
+        // Sound toggle function
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const button = event.target;
+            button.textContent = soundEnabled ? '🔊 Sound' : '🔇 Sound';
+            
+            // Try to communicate with iframe about sound (limited by CORS)
+            try {
+                const gameFrame = document.getElementById('gameFrame');
+                if (gameFrame && gameFrame.contentWindow) {
+                    gameFrame.contentWindow.postMessage({
+                        action: 'toggleSound',
+                        enabled: soundEnabled
+                    }, '*');
+                }
+            } catch (e) {
+                console.log('Cannot control iframe sound due to CORS restrictions');
+            }
+        }
+        
+        // Add floating particles effect
+        function createParticles() {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.innerHTML = ['⚡', '💫', '✨', '🌟'][Math.floor(Math.random() * 4)];
+                    particle.style.position = 'fixed';
+                    particle.style.left = Math.random() * window.innerWidth + 'px';
+                    particle.style.top = window.innerHeight + 'px';
+                    particle.style.fontSize = Math.random() * 20 + 15 + 'px';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '1';
+                    particle.style.animation = 'floatUp 4s ease-out forwards';
+                    
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 4000);
+                }, i * 1000);
+            }
+        }
+        
+        // Add error handling for iframe
+        window.addEventListener('message', function(event) {
+            // Handle messages from iframe if needed
+            if (event.data && event.data.type === 'gameError') {
+                console.log('Game error:', event.data.message);
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                if (loadingOverlay) {
+                    loadingOverlay.textContent = '';
+                    const errorDiv = document.createElement('div');
+                    errorDiv.style.textAlign = 'center';
+                    
+                    const icon = document.createElement('div');
+                    icon.textContent = '⚠️';
+                    icon.style.fontSize = '3rem';
+                    icon.style.marginBottom = '1rem';
+                    
+                    const errorText = document.createElement('div');
+                    errorText.textContent = 'Game Loading Error';
+                    errorText.style.color = '#dc3545';
+                    errorText.style.fontSize = '1.2rem';
+                    errorText.style.marginBottom = '1rem';
+                    
+                    const retryBtn = document.createElement('button');
+                    retryBtn.textContent = 'Try Again';
+                    retryBtn.onclick = refreshGame;
+                    retryBtn.style.background = '#ffd700';
+                    retryBtn.style.color = '#000';
+                    retryBtn.style.border = 'none';
+                    retryBtn.style.padding = '10px 20px';
+                    retryBtn.style.borderRadius = '25px';
+                    retryBtn.style.cursor = 'pointer';
+                    retryBtn.style.fontWeight = 'bold';
+                    
+                    errorDiv.appendChild(icon);
+                    errorDiv.appendChild(errorText);
+                    errorDiv.appendChild(retryBtn);
+                    loadingOverlay.appendChild(errorDiv);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

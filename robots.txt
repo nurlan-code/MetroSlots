@@ -1,0 +1,24 @@
+# robots.txt for MetroSlots NZ
+# Social Casino Games Platform - Entertainment Only
+
+User-agent: *
+Allow: /
+Disallow: /js/
+Disallow: /*.js$
+
+# Allow all search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Sitemap location
+Sitemap: https://metroslots.nz/sitemap.xml
+
+# Crawl-delay (optional, helps prevent server overload)
+Crawl-delay: 1
+

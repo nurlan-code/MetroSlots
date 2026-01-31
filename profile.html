@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetroSlots - My Profile</title>
+    <style>
+        /* CSS Variables - Premium Metro Theme */
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-gradient: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+            --glass-bg: rgba(30, 30, 30, 0.7);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+
+            /* Neon Accents */
+            --accent-red: #ff3b3f;
+            --glow-red: 0 0 15px rgba(255, 59, 63, 0.6);
+
+            --accent-blue: #00d4ff;
+            --glow-blue: 0 0 15px rgba(0, 212, 255, 0.6);
+
+            --accent-green: #00ff9d;
+            --glow-green: 0 0 15px rgba(0, 255, 157, 0.6);
+
+            --accent-yellow: #ffd700;
+            --glow-yellow: 0 0 15px rgba(255, 215, 0, 0.6);
+
+            --font-main: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+            --transition-speed: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-yellow);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 214, 10, 0.5));
+        }
+
+        /* Nav Links */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            position: relative;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-yellow);
+            transition: width 0.3s;
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--glass-bg);
+            min-width: 180px;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            box-shadow: var(--glass-shadow);
+            border: var(--glass-border);
+            overflow: hidden;
+        }
+        
+        .dropdown:hover .dropdown-content,
+        .dropdown.active .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        .dropdown.active .nav-item {
+        color: var(--accent-yellow);
+        }
+        
+        .dropdown-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border-left-color: var(--accent-blue);
+        }
+        
+        .dropdown-item.red:hover {
+            border-left-color: var(--accent-red);
+        }
+        
+        /* Burger Menu */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+            padding: 8px;
+        }
+        
+        .burger-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-yellow);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .burger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .burger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Profile Content */
+        .profile-container {
+            margin-top: 100px;
+            padding: 2rem 5%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background: var(--glass-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: var(--glass-border);
+            margin-bottom: 2rem;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 2px solid var(--accent-blue);
+            box-shadow: var(--glow-blue);
+        }
+
+        .user-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-info p {
+            color: var(--text-muted);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: var(--glass-border);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .progress-section {
+            margin-top: 2rem;
+            background: var(--glass-bg);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            width: 0%;
+            /* JS will fill this */
+            transition: width 0.5s ease;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 3rem auto;
+            background: #330000;
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .reset-btn:hover {
+            background: var(--accent-red);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 3rem 5%;
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-col h4 {
+            color: var(--accent-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #777;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+            }
+
+            .burger-menu {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 0;
+                transition: left 0.3s ease;
+                z-index: 999;
+                overflow-y: auto;
+                border-top: 1px solid var(--border-color);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+            
+            .nav-item {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                font-size: 1.1rem;
+            }
+            
+            .dropdown-content {
+                position: static;
+                display: none;
+                width: 100%;
+                margin-top: 0;
+                border-radius: 0;
+                border: none;
+                border-top: 1px solid var(--border-color);
+                background: rgba(25, 25, 35, 0.8);
+            }
+            
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+            
+            .dropdown-item {
+                display: block;
+                padding: 0.8rem 1rem 0.8rem 2rem;
+                width: 100%;
+            }
+        }
+
+</style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">
+                <img src="images/logo.png" alt="MetroSlots Logo">
+            </div>
+            <span>MetroSlots</span>
+        </a>
+        <div class="burger-menu" id="burgerMenu" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="games.html" class="nav-item">Games</a></li>
+            <li class="dropdown" id="mapDropdown">
+                <a href="map.html" class="nav-item" onclick="event.preventDefault(); toggleDropdown('mapDropdown');">Map ▼</a>
+                <div class="dropdown-content">
+                    <a href="red-line.html" class="dropdown-item red">Red Line</a>
+                    <a href="blue-line.html" class="dropdown-item">Blue Line</a>
+                </div>
+            </li>
+            <li><a href="rewards.html" class="nav-item">Rewards</a></li>
+            <li><a href="leaderboard.html" class="nav-item">Leaderboard</a></li>
+            <li><a href="profile.html" class="nav-item active">Profile</a></li>
+            <li><a href="support.html" class="nav-item">Support</a></li>
+        </ul>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="avatar">👤</div>
+            <div class="user-info">
+                <h1>Player One</h1>
+                <p>Member since 2026</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value user-level">-</div>
+                <div class="stat-label">Current Level</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value user-balance">-</div>
+                <div class="stat-label">Credits</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="total-xp-display">-</div>
+                <div class="stat-label">Total XP</div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h3>Level Progress</h3>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="xp-bar"></div>
+            </div>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #888;">
+                <span id="current-xp">0</span> / <span id="required-xp">100</span> XP to next level
+            </p>
+        </div>
+
+        <button class="reset-btn" onclick="resetProfile()">Reset Progress</button>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>MetroSlots</h4>
+                <p>New Zealand's premier social casino games network. Entertainment for everyone, gambling for no one.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Network</h4>
+                <ul class="footer-links">
+                    <li><a href="games.html">All Games</a></li>
+                    <li><a href="map.html">System Map</a></li>
+                    <li><a href="rewards.html">Rewards Program</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="support.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="help-center.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="responsible-play.html">Responsible Play</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="helpline-links" style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                <a href="https://www.health.govt.nz/regulation-legislation/mental-health-and-addiction/gambling-act" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--accent-yellow); border-radius: 20px; transition: all 0.3s;">NZ Ministry of Health - Gambling Act</a>
+                <a href="https://responsiblegambling.org/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--accent-yellow); border-radius: 20px; transition: all 0.3s;">Responsible Gambling</a>
+                <a href="https://gamblinghelpline.co.nz/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--accent-yellow); border-radius: 20px; transition: all 0.3s;">Gambling Helpline NZ</a>
+            </div>
+            <p>&copy; 2026 MetroSlots NZ. All rights reserved. This is a social casino games platform for entertainment purposes only. No real money gambling. 18+ only.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleDropdown(dropdownId) {
+            const dropdown = document.getElementById(dropdownId);
+            const isActive = dropdown.classList.contains('active');
+            
+            // Close all dropdowns
+            document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+            
+            // Toggle current dropdown
+            if (!isActive) {
+                dropdown.classList.add('active');
+            }
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+            }
+        });
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            
+            if (navLinks && burgerMenu) {
+                navLinks.classList.toggle('active');
+                burgerMenu.classList.toggle('active');
+                document.body.classList.toggle('menu-open');
+            }
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            const navbar = document.querySelector('.navbar');
+            
+            if (navLinks && burgerMenu && navbar) {
+                if (!navbar.contains(event.target) && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    burgerMenu.classList.remove('active');
+                    document.body.classList.remove('menu-open');
+                }
+            }
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    const navLinks = document.getElementById('navLinks');
+                    const burgerMenu = document.getElementById('burgerMenu');
+                    if (navLinks && burgerMenu) {
+                        navLinks.classList.remove('active');
+                        burgerMenu.classList.remove('active');
+                        document.body.classList.remove('menu-open');
+                    }
+                }
+            });
+        });
+    </script>
+    <script src="js/gamification.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stats = Gamification.getStats();
+            document.getElementById('total-xp-display').innerText = stats.xp;
+
+            // Calculate progress within level
+            // Level 1 requires 100 XP total, but since we subtract XP on level up,
+            // the 'stats.xp' is effectively the progress for the current level
+            const required = stats.level * 100;
+            const percent = (stats.xp / required) * 100;
+
+            document.getElementById('xp-bar').style.width = percent + '%';
+            document.getElementById('current-xp').innerText = stats.xp;
+            document.getElementById('required-xp').innerText = required;
+        });
+
+        function resetProfile() {
+            if (confirm('Are you sure you want to reset all progress?')) {
+                localStorage.removeItem('metroSlotsStats');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+
+</html>
